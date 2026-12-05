@@ -718,19 +718,19 @@ export default function Home() {
     }
 
     function setMenu(open) {
-      nav.hidden = !open;
-      menu.setAttribute('aria-expanded', open);
+      if (nav) nav.hidden = !open;
+      if (menu) menu.setAttribute('aria-expanded', open);
     }
 
     function handleEscape(event) {
-      if (event.key === 'Escape' && !nav.hidden) {
+      if (event.key === 'Escape' && nav && !nav.hidden) {
         setMenu(false);
-        menu.focus();
+        if (menu) menu.focus();
       }
     }
 
     function handleMenu() {
-      setMenu(nav.hidden);
+      if (nav) setMenu(nav.hidden);
     }
 
     function handleChapter(event) {
@@ -907,7 +907,7 @@ export default function Home() {
     }
 
     function handleOutsideTap(event) {
-      if (!nav.hidden && !nav.contains(event.target) && !menu.contains(event.target)) {
+      if (nav && !nav.hidden && !nav.contains(event.target) && (!menu || !menu.contains(event.target))) {
         setMenu(false);
       }
     }
@@ -933,8 +933,8 @@ export default function Home() {
     floorPicker.addEventListener('submit', exploreFloor);
     if (contactTrigger) contactTrigger.addEventListener('click', handleContactToggle);
     if (contactBrief) contactBrief.addEventListener('submit', handleContactSubmit);
-    menu.addEventListener('click', handleMenu);
-    nav.addEventListener('click', handleChapter);
+    if (menu) menu.addEventListener('click', handleMenu);
+    if (nav) nav.addEventListener('click', handleChapter);
     site.addEventListener('click', handleSmoothAnchor);
     document.addEventListener('pointerdown', handleOutsideTap);
     document.addEventListener('keydown', handleEscape);
@@ -957,8 +957,8 @@ export default function Home() {
       if (contactTrigger) contactTrigger.removeEventListener('click', handleContactToggle);
       if (contactBrief) contactBrief.removeEventListener('submit', handleContactSubmit);
       cancelAnimationFrame(frame);
-      menu.removeEventListener('click', handleMenu);
-      nav.removeEventListener('click', handleChapter);
+      if (menu) menu.removeEventListener('click', handleMenu);
+      if (nav) nav.removeEventListener('click', handleChapter);
       site.removeEventListener('click', handleSmoothAnchor);
       document.removeEventListener('pointerdown', handleOutsideTap);
       document.removeEventListener('keydown', handleEscape);
@@ -985,13 +985,6 @@ export default function Home() {
           <Link href="/quote">Quote</Link>
         </nav>
         <div className="header-actions">
-          <button type="button" className="menu-chapters" data-chapters-toggle="" aria-expanded="false" aria-controls="chapters" aria-label="Toggle chapter index">
-            <span className="chapters-label">Chapters</span>
-            <span className="chapters-icon" aria-hidden="true">☰</span>
-          </button>
-          <Link className="header-signin" href={currentUser ? '/workspace' : '/login'}>
-            {currentUser ? `${currentUser.name.split(' ')[0]} · Workspace` : 'Sign In'}
-          </Link>
           <Link className="menu header-get-started" href="/get-started">Get Started</Link>
         </div>
       </header>
