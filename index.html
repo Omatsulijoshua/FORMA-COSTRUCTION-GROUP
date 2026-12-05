@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORMA Steelworks</title>
+<style>
+:root{color-scheme:dark;--ink:#0b1824;--orange:#ff653a;--paper:#edf0ee;--progress:0%;--step:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:15px Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+header{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:25px 4vw;mix-blend-mode:normal;pointer-events:none}header>*{pointer-events:auto}header.light{color:var(--ink)}.brand{font-size:23px;font-weight:950;letter-spacing:-.075em}.brand b{color:var(--orange)}.menu{border:1px solid currentColor;background:transparent;color:inherit;border-radius:100px;padding:8px 16px;cursor:pointer}.menu:hover,.menu:focus-visible{background:var(--orange);color:var(--ink)}
+.panel{height:100svh;min-height:500px;position:relative;overflow:hidden;isolation:isolate}.wrap{height:160svh;min-height:800px}.wrap .panel{position:sticky;top:0}.intro,.engineering{background:radial-gradient(ellipse at 60% 50%,#173c54,#0b1824 75%)}.intro:after,.engineering:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#7491a719 1px,transparent 1px),linear-gradient(90deg,#7491a719 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+.intro{display:grid;place-items:center;text-align:center}.hero{position:relative;z-index:1;transform:translateY(calc(var(--step)*-16vh));opacity:calc(1 - var(--step)*.7)}.hero h1{font-size:clamp(76px,17vw,260px);letter-spacing:-.105em;line-height:.74;margin:0 .13em .2em 0;font-weight:950}.hero h1 span{color:var(--orange)}.hero p,.eyebrow,.scroll,.index,.legend,.progress,.specs,.navlinks{font:700 11px/1.4 Consolas,monospace;letter-spacing:.15em;text-transform:uppercase}.hook{position:absolute;left:50%;top:0;height:36%;border-left:1px solid #c0d1dd;transform:translateY(calc(var(--step)*-40vh))}.hook:after{content:"";position:absolute;bottom:-16px;left:-5px;width:12px;height:17px;border:2px solid #c0d1dd;border-top:0;border-radius:0 0 50% 50%;rotate:25deg}.scroll{position:absolute;bottom:7%;left:50%;translate:-50% 0;padding:12px;border-bottom:1px solid var(--orange);white-space:nowrap}.index{position:absolute;bottom:7%;left:4vw;color:#c4d2dd}.index strong{font-size:24px;color:var(--orange)}
+.logistics{background:#e5e8e8;color:var(--ink)}.truck,.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.truck{transform:translateX(calc((1 - var(--step))*-13vw)) scale(calc(1.04 + (1 - var(--step))*.16));object-position:50% 47%}.logistics:after{content:"";position:absolute;inset:0;background:linear-gradient(#e4e8e8 0%,transparent 28%,transparent 65%,#e4e8e8 100%);pointer-events:none}.title{position:absolute;z-index:2;left:4vw;top:13%;max-width:86vw}.title h2,.engine-copy h2{margin:.12em 0;font-size:clamp(45px,8vw,126px);line-height:.83;letter-spacing:-.075em;text-transform:uppercase;font-weight:950}.title p,.engine-copy p{max-width:30em}.eyebrow{display:flex;gap:9px;align-items:center}.eyebrow:before{content:"";width:7px;height:7px;background:var(--orange)}.specs{position:absolute;z-index:2;bottom:8%;left:4vw;right:4vw;display:flex;gap:clamp(15px,8vw,140px);border-top:1px solid #0b182450;padding-top:12px}.specs strong{display:block;font:900 clamp(24px,3vw,56px)/1 Arial;letter-spacing:-.06em}
+.tower,.interior{background:#142c3b}.tower .finished{opacity:clamp(0,(var(--step) - .19)*1.8,1)}.tower .shot{transform:scale(calc(1.02 + var(--step)*.07))}.interior .shot{transform:scale(calc(1 + var(--step)*.13))}.tower:after,.interior:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07131dbb,transparent 58%),linear-gradient(0deg,#07131d95,transparent 32%);pointer-events:none}.tower .title,.interior .title{top:auto;bottom:12%}.legend{z-index:3;position:absolute;right:4vw;bottom:8%;display:flex;gap:8px}.legend span{border:1px solid #fff6;background:#0b182480;padding:8px 10px}.legend .active{background:var(--orange);color:#171719;border-color:var(--orange)}
+.engineering{background-color:#0d2c45}.engineering:after{mask-image:none;opacity:.85;background-size:40px 40px}.crane{position:absolute;width:63%;height:80%;top:11%;left:3%;--metal:#f69b74;transform:translateX(calc((1 - var(--step))*-6vw))}.mast,.jib{position:absolute;background:repeating-linear-gradient(45deg,transparent 0 10px,var(--metal) 11px 12px,transparent 13px 20px),repeating-linear-gradient(-45deg,transparent 0 10px,var(--metal) 11px 12px,transparent 13px 20px);border:2px solid var(--metal);box-shadow:0 0 18px #ff653a35}.mast{height:90%;width:20px;left:30%;bottom:0}.jib{top:17%;left:5%;width:92%;height:18px}.guy{position:absolute;top:7%;left:32%;height:1px;width:66%;background:#a1aebb;transform:rotate(8deg);transform-origin:left}.cable{position:absolute;left:72%;top:20%;height:37%;border-left:1px solid #bdcfdf;transform:translateY(calc(var(--step)*5vh))}.beam{position:absolute;top:57%;left:calc(72% - 22px);width:44px;height:48px;border-block:4px solid var(--metal);background:linear-gradient(90deg,transparent 47%,var(--metal) 47% 53%,transparent 53%);transform:translateY(calc(var(--step)*5vh))}.engine-copy{position:absolute;right:4vw;bottom:13%;width:min(37vw,530px)}.engine-copy h2{font-size:clamp(38px,6.7vw,106px)}.engine-copy p{color:#c5d6df}.engine-copy a{display:inline-block;border-bottom:1px solid var(--orange);padding:7px 0}
+.navlinks{position:fixed;z-index:9;right:4vw;top:65px;padding:16px;background:#0b1824;border:1px solid #8094a5;color:white}.navlinks a{display:block;padding:12px}.navlinks a:hover{color:var(--orange)}.progress{position:fixed;z-index:8;inset:auto 0 0;height:3px;background:#ffffff28}.progress:before{content:"";display:block;width:var(--progress);height:100%;background:var(--orange)}
+@media(max-width:620px){.panel{min-height:420px}.wrap{min-height:650px}.title h2{font-size:clamp(43px,12vw,76px)}.truck{object-fit:contain}.engine-copy{width:70vw;bottom:10%}.engine-copy h2{font-size:clamp(40px,12vw,76px)}.crane{width:92%;height:67%}.legend{bottom:4%;left:4vw;right:auto}.tower .title{bottom:14%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.truck,.tower .shot,.interior .shot,.crane,.beam,.cable,.hook{transform:none}.tower .finished{opacity:var(--finished,0)}}
+
+/* One pinned viewport. The sections underneath set the scroll duration. */
+.cinematic .wrap{height:calc(var(--duration, 1.1)*100svh);min-height:0}
+.cinematic .wrap:last-child{height:calc((var(--duration, 1.1) + 1)*100svh)}
+.cinematic .wrap .panel{position:fixed;inset:0;height:100%;min-height:0;opacity:var(--scene-opacity,0);z-index:var(--scene-layer,0);visibility:var(--scene-visibility,hidden);pointer-events:none}
+.cinematic .wrap .panel:not([inert]){pointer-events:auto}
+.cinematic header{z-index:30}
+.cinematic .navlinks{z-index:29}
+.cinematic .progress{z-index:28}
+.cinematic .title,.cinematic .engine-copy{opacity:var(--caption,0);transform:translateY(calc((1 - var(--caption,0))*32px))}
+.cinematic .intro .hero{transform:translateY(calc(var(--step)*-8vh)) scale(calc(1 + var(--step)*.24));opacity:calc(1 - var(--step)*.65)}
+.cinematic .intro .hook{height:43%;transform:translateY(calc(var(--step)*-22vh))}
+.cinematic .intro .scroll{opacity:calc(1 - var(--step));pointer-events:auto}
+.cinematic .intro .hero h1{animation:wordmark-in 1.15s cubic-bezier(.2,.75,.25,1) both}
+@keyframes wordmark-in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+.dispatch{background:radial-gradient(ellipse at 50% 35%,#fff,#d9e0e1 65%,#aebac1);color:var(--ink)}
+.dispatch .title{top:auto;bottom:11%}
+.loading-bay{position:absolute;inset:0;display:grid;place-items:center;perspective:900px}
+.loading-bay:after{content:"";position:absolute;width:min(65vw,740px);height:10%;top:74%;left:50%;translate:-50% -50%;background:#32424b;filter:blur(25px);border-radius:50%;opacity:.45}
+.trailer{z-index:1;position:relative;width:clamp(110px,22vw,300px);height:clamp(180px,52vh,530px);transform-style:preserve-3d;transform:translateY(calc(7vh - var(--step)*6vh)) scale(calc(.62 + var(--step)*.64)) rotateY(calc(18deg - var(--step)*34deg))}
+.cargo{position:absolute;inset:0 0 13%;border:9px solid #34414a;background:repeating-linear-gradient(0deg,#1d2a35 0 9px,#17232c 10px 11px);box-shadow:inset 0 0 35px #000;perspective:600px}
+.cargo:before{content:"";position:absolute;inset:60% 12% 8%;background:repeating-linear-gradient(0deg,#a96b4a 0 3px,#5c4235 3px 10px);transform:perspective(100px) rotateX(29deg);box-shadow:0 6px 10px #000}
+.door{position:absolute;inset:0 50% 0 0;border:2px solid #576871;background:repeating-linear-gradient(90deg,#161e24 0 10px,#25313a 10px 12px);box-shadow:inset 0 0 0 5px #182129;transform-origin:left;transform:rotateY(calc(var(--door,0)*-115deg))}
+.door + .door{inset:0 0 0 50%;transform-origin:right;transform:rotateY(calc(var(--door,0)*115deg))}
+.door:after{content:"";position:absolute;inset:5% 15%;border-left:3px solid #7e8a90;border-right:2px solid #4f626c}
+.bumper{position:absolute;inset:87% 1% 7%;background:#273641;border-block:2px solid #52626b}
+.bumper:after{content:"";position:absolute;inset:25% 6%;border-inline:12px solid #e95e46}
+.tires{position:absolute;inset:93% 9% 0;border-inline:24px solid #1a2229}
+
+.cinematic .tower .shot{transform:translateY(calc(7vh - var(--step)*7vh)) scale(calc(1.21 + var(--step)*.12));object-position:center 46%}
+.cinematic .tower .finished{opacity:1;clip-path:inset(var(--tower-mask,100%) 0 0);filter:brightness(calc(.76 + var(--tower-light,0)*.24))}
+.cinematic .interior .shot{transform:translateX(calc(6vw - var(--step)*12vw)) scale(calc(1.14 + var(--step)*.31));filter:brightness(calc(.65 + var(--step)*.42)) saturate(calc(.72 + var(--step)*.34))}
+.cinematic .truck{transform:translateX(calc(15vw - var(--step)*23vw)) scale(calc(1.19 - var(--step)*.20))}
+.cinematic .specs>div{opacity:var(--caption,0);transform:translateY(calc((1 - var(--caption,0))*22px))}
+.cinematic .engineering .crane{transform-origin:31% 54%;transform:perspective(1000px) rotateY(calc(32deg - var(--step)*61deg)) translateX(calc((1 - var(--step))*-5vw))}
+.cinematic .engineering .jib{transform-origin:27% 50%;transform:rotate(calc((1 - var(--step))*-9deg))}
+.cinematic .engineering .cable{height:calc(45% - var(--lift,0)*25%);left:calc(85% - var(--step)*26%);transform:none}
+.cinematic .engineering .beam{top:calc(65% - var(--lift,0)*25%);left:calc(85% - var(--step)*26% - 22px);transform:rotate(calc(18deg - var(--step)*31deg))}
+.erection-guide{position:absolute;left:34%;top:44%;width:38%;height:32%;border:1px dashed #a3bfd167;opacity:var(--step)}
+.fabrication{background:linear-gradient(115deg,#e2e9ea,#f4f5f1);color:var(--ink)}
+.fabrication .title{top:auto;bottom:12%;left:auto;right:6vw}
+.fabrication .crane{top:7%;left:-4%;width:75%;height:91%;--metal:#bb6241}
+.fabrication .cable{top:20%;left:62%;height:calc(12% + var(--step)*28%);border-color:#31404b;transform:none}
+.crate{position:absolute;left:62%;top:calc(32% + var(--step)*28%);translate:-50% 0;width:clamp(46px,7.8vw,112px);aspect-ratio:1;background:#101b24;border:2px solid #4a5c60;display:grid;place-items:center;box-shadow:10px 10px 0 #79939638;rotate:calc(9deg - var(--step)*14deg)}
+.crate:before{content:"";width:40%;height:55%;border-block:6px solid var(--orange);background:linear-gradient(90deg,transparent 33%,var(--orange) 33% 67%,transparent 67%)}
+.datum{position:absolute;inset:auto 4vw 6%;height:1px;background:#51677875}
+.datum:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;background:var(--orange)}
+.dispatch-deck{position:absolute;inset:auto 0 0;height:36%;background:#10202c;color:var(--paper);translate:0 calc((1 - var(--deck,0))*100%);display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;padding:0 7vw 5vh}
+.dispatch-deck i{width:clamp(8px,2vw,33px);height:var(--height);background:linear-gradient(#ff9f68,#8b3828);scale:1 var(--deck,0);transform-origin:bottom}
+.cinematic .dispatch .title{color:var(--paper);bottom:7%;opacity:calc(var(--deck,0)*var(--caption,0))}
+.cinematic .dispatch .trailer{translate:0 calc(var(--deck,0)*-12vh);opacity:calc(1 - var(--side-view,0))}
+.dispatch-side{position:absolute;inset:0;width:100%;height:66%;object-fit:contain;object-position:center;opacity:0;background:#e4e8e8}
+.cinematic .dispatch-side{opacity:var(--side-view,0);transform:translateX(calc((1 - var(--side-view,0))*9vw)) scale(1.02)}
+.cinematic .tower .raised{opacity:var(--raise,0)}
+.cinematic .tower .finished{opacity:var(--glaze,0);clip-path:none}
+.cinematic .tower .shot{transform:translateY(calc((1 - var(--push,0))*1vh)) scale(calc(1.04 + var(--push,0)*.34))}
+.cinematic .interior .shot{object-position:57% center;transform:translateX(calc(3vw - var(--step)*6vw)) scale(calc(1.11 + var(--step)*.21))}
+.cinematic .interior .fitted{opacity:var(--fit,0);clip-path:inset(0 0 0 var(--fit-mask,100%))}
+.equipment{background:#dc5115;color:#fff8ed}
+.equipment .title{top:18%}
+.equipment .shot{object-position:62% center}
+.equipment:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#532004bd,transparent 58%);pointer-events:none}
+.cinematic .equipment .shot{transform:translateX(calc(10vw - var(--step)*15vw)) scale(calc(1.2 - var(--step)*.08))}
+.cinematic .equipment .title{z-index:2}
+.cinematic .engineering .erection-guide{background:repeating-linear-gradient(0deg,transparent 0 17px,#96b9cc30 18px 19px)}
+.cinematic .engineering .beam{filter:drop-shadow(0 0 10px #ff653a83)}
+@media(prefers-reduced-motion:reduce){.dispatch-deck{translate:0 0}.dispatch-deck i{scale:1}.fabrication .cable{height:38%}.crate{top:58%;rotate:0}.tower .raised,.interior .fitted{display:none}}
+@media(max-width:620px){.cinematic .dispatch .title{bottom:7%}.cinematic .tower .shot{object-position:51% 50%}.cinematic .interior .shot{object-position:56% 50%}.cinematic .truck,.dispatch-side,.cinematic .equipment .shot{object-fit:contain}.cinematic .engineering .crane{top:10%}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#top" aria-label="Forma Steelworks home">F<b>O</b>RMA</a><button class="menu" aria-expanded="false" aria-controls="chapters">Chapters</button></header>
+<nav id="chapters" class="navlinks" aria-label="Chapters" hidden>
+<a href="#top">Introduction</a><a href="#fabrication">Fabrication</a><a href="#logistics">Loading bay</a><a href="#structure">The structure</a><a href="#fit-out">Interior fit-out</a><a href="#equipment">Equipment</a><a href="#fleet">Site logistics</a><a href="#erection">Steel erection</a>
+</nav>
+<main>
+<section class="wrap" id="top" style="--duration:.83" aria-label="Introduction"><div class="panel intro">
+<div class="hook" aria-hidden="true"></div><div class="hero"><h1>F<span>O</span>RMA</h1><p>Structural steel &amp; construction</p></div><a class="scroll" href="#fabrication">Scroll to explore ↓</a>
+</div></section>
+<section class="wrap" id="fabrication" style="--duration:.86" aria-labelledby="fabrication-title"><div class="panel fabrication">
+<div class="crane" aria-hidden="true"><div class="mast"></div><div class="jib"></div><div class="cable"></div><div class="crate"></div></div>
+<div class="title"><div class="eyebrow">Fabrication</div><h2 id="fabrication-title">Steel in<br>motion.</h2></div><div class="datum" aria-hidden="true"></div>
+</div></section>
+<section class="wrap" id="logistics" style="--duration:1.1" aria-labelledby="dispatch-title"><div class="panel dispatch">
+<div class="loading-bay" aria-hidden="true"><div class="trailer"><div class="cargo"><div class="door"></div><div class="door"></div></div><div class="bumper"></div><div class="tires"></div></div></div>
+<img class="dispatch-side" src="assets/fleet.jpg" alt="">
+<div class="dispatch-deck" aria-hidden="true"><i style="--height:12%"></i><i style="--height:19%"></i><i style="--height:27%"></i><i style="--height:44%"></i><i style="--height:69%"></i><i style="--height:86%"></i></div>
+<div class="title"><div class="eyebrow">Loading bay</div><h2 id="dispatch-title">Ready to<br>roll.</h2></div>
+</div></section>
+<section class="wrap" id="structure" style="--duration:1.65" aria-labelledby="structure-title"><div class="panel tower">
+<img class="shot" src="assets/tower-base.jpg" alt="The first eight floors of exposed structural steel"><img class="shot raised" src="assets/tower-raised.jpg" alt="The completed high-rise steel frame"><img class="shot finished" src="assets/tower-glazed.jpg" alt="The completed glass tower at dusk">
+<div class="title"><div class="eyebrow">Steel frame</div><h2 id="structure-title">From frame<br>to skyline.</h2></div><div class="legend" aria-hidden="true"><span class="active">Structure</span><span>Complete</span></div>
+</div></section>
+<section class="wrap" id="fit-out" style="--duration:1.3" aria-labelledby="fit-title"><div class="panel interior">
+<img class="shot" src="assets/fitout-rough.jpg" alt="Unfinished high-rise interior overlooking the city"><img class="shot fitted" src="assets/fitout-complete.jpg" alt="The same office interior after fit-out">
+<div class="title"><div class="eyebrow">Interior fit-out</div><h2 id="fit-title">Inside the<br>build.</h2></div>
+</div></section>
+<section class="wrap" id="equipment" style="--duration:.8" aria-labelledby="equipment-title"><div class="panel equipment">
+<img class="shot" src="assets/telehandler.jpg" alt="An orange telehandler on a matching orange background">
+<div class="title"><div class="eyebrow">Material handling</div><h2 id="equipment-title">Ready<br>to lift.</h2></div>
+</div></section>
+<section class="wrap" id="fleet" style="--duration:1.05" aria-labelledby="logistics-title"><div class="panel logistics">
+<img class="truck" src="assets/fleet.jpg" alt="Black flat-sided tractor trailer with an orange diagonal stripe">
+<div class="title"><div class="eyebrow">Site logistics</div><h2 id="logistics-title">Built to<br>deliver.</h2></div>
+<div class="specs"><div><strong>01</strong>Fabrication</div><div><strong>02</strong>Transport</div><div><strong>03</strong>Assembly</div></div>
+</div></section>
+<section class="wrap" id="erection" style="--duration:1.4" aria-labelledby="erection-title"><div class="panel engineering">
+<div class="crane" aria-hidden="true"><div class="erection-guide"></div><div class="mast"></div><div class="jib"></div><div class="guy"></div><div class="cable"></div><div class="beam"></div></div>
+<div class="engine-copy"><div class="eyebrow">Structural engineering</div><h2 id="erection-title">Steel<br>erection.</h2><p>From the first lift to the final connection.</p><a href="#top">Back to top ↑</a></div>
+</div></section>
+</main><div class="progress" aria-hidden="true"></div>
+<script>
+const sections = [...document.querySelectorAll('.wrap')];
+const header = document.querySelector('header');
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#chapters');
+const labels = [...document.querySelectorAll('.legend span')];
+const panels = sections.map(section => section.querySelector('.panel'));
+const chapterLinks = [...nav.querySelectorAll('a')];
+const [dispatch, tower, interior, erection] = ['logistics', 'structure', 'fit-out', 'erection'].map(id => sections.findIndex(section => section.id === id));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = value => Math.min(1, Math.max(0, value));
+const ease = value => {
+  const t = clamp(value);
+  return t * t * (3 - 2 * t);
+};
+let pending = false;
+
+function render() {
+  const viewport = innerHeight;
+  const animate = !reducedMotion.matches;
+  document.body.classList.toggle('cinematic', animate);
+  const bounds = sections.map(section => section.getBoundingClientRect());
+  const active = Math.max(0, bounds.findLastIndex(rect => rect.top <= 1));
+  const blendDistance = Math.min(144, viewport * .18);
+  const next = bounds[active + 1];
+  const blend = animate && next ? ease(1 - next.top / blendDistance) : 0;
+  const visibleChapter = blend > .5 ? active + 1 : active;
+
+  document.documentElement.style.setProperty('--progress', (100 * clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - viewport))) + '%');
+  header.classList.toggle('light', ['fabrication', 'logistics', 'fleet'].includes(sections[visibleChapter].id));
+
+  for (const [index, section] of sections.entries()) {
+    const {top, height} = bounds[index];
+    const duration = animate && index < sections.length - 1 ? height : height - viewport;
+    const progress = clamp(-top / Math.max(1, duration));
+    const opacity = index === active ? 1 : index === active + 1 ? blend : 0;
+    const panel = panels[index];
+    panel.inert = animate && index !== visibleChapter;
+    panel.style.setProperty('--scene-opacity', opacity);
+    panel.style.setProperty('--scene-visibility', opacity > 0 ? 'visible' : 'hidden');
+    panel.style.setProperty('--scene-layer', index + 1);
+    section.style.setProperty('--step', progress);
+    const caption = index === active ? (.78 + .22 * ease(progress / .16)) * (1 - blend) : 0;
+    section.style.setProperty('--caption', caption);
+    if (index === dispatch) {
+      section.style.setProperty('--door', animate ? ease((progress - .10) / .46) : .85);
+      section.style.setProperty('--deck', ease((progress - .29) / .31));
+      section.style.setProperty('--side-view', ease((progress - .59) / .23));
+    }
+    if (index === tower) {
+      const glaze = ease((progress - .40) / .30);
+      const complete = animate ? glaze >= .98 : progress >= .55;
+      section.style.setProperty('--raise', ease((progress - .12) / .25));
+      section.style.setProperty('--glaze', glaze);
+      section.style.setProperty('--push', ease((progress - .63) / .37));
+      section.style.setProperty('--finished', complete ? 1 : 0);
+      labels[0].classList.toggle('active', !complete);
+      labels[1].classList.toggle('active', complete);
+    }
+    if (index === interior) {
+      const fit = ease((progress - .25) / .60);
+      section.style.setProperty('--fit', ease(fit * 2));
+      section.style.setProperty('--fit-mask', ((1 - fit) * 100) + '%');
+    }
+    if (index === erection) section.style.setProperty('--lift', ease(progress));
+    if (index === visibleChapter) chapterLinks[index].setAttribute('aria-current', 'location');
+    else chapterLinks[index].removeAttribute('aria-current');
+  }
+
+  pending = false;
+}
+
+function scheduleRender() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(render);
+}
+
+function setMenu(open) {
+  nav.hidden = !open;
+  menu.setAttribute('aria-expanded', open);
+}
+
+menu.addEventListener('click', () => setMenu(nav.hidden));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !nav.hidden) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+addEventListener('scroll', scheduleRender, {passive:true});
+addEventListener('resize', scheduleRender);
+reducedMotion.addEventListener('change', scheduleRender);
+render();
+</script>
+</body>
+</html>
