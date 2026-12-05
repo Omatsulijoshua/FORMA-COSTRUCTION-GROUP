@@ -103,7 +103,9 @@ export default function Home() {
     const dispatchHistBars = [...site.querySelectorAll('.hist-bar')];
     const dispatchMetricValues = [...site.querySelectorAll('[data-metric-target]')];
     const towerRaisedShot = panels[tower].querySelector('.raised');
+    const towerFinishedShot = panels[tower].querySelector('.finished');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = matchMedia('(pointer: coarse)');
     const clamp = value => Math.min(1, Math.max(0, value));
     const ease = value => {
       const t = clamp(value);
@@ -111,6 +113,40 @@ export default function Home() {
     };
     const TOWER_W = 1920;
     const TOWER_H = 1014;
+    let cachedViewportW = innerWidth;
+    let stableViewport = innerHeight;
+    let docScrollMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    let sectionMetrics = [];
+    let towerShotW = innerWidth;
+    let towerShotH = innerHeight;
+    let towerRaisedPosY = .48;
+    let towerFinishedPosX = .5;
+    let towerFinishedPosY = .48;
+    const wasPanelVisible = new Array(sections.length).fill(true);
+
+    function refreshMetrics(force = false) {
+      site.classList.toggle('cinematic', !reducedMotion.matches);
+      const w = innerWidth;
+      const h = innerHeight;
+      const mobile = coarsePointer.matches || w <= 820;
+      // On mobile, ignore small address-bar height deltas while scrolling vertically to avoid sudden jumps.
+      if (force || !sectionMetrics.length || !mobile || Math.abs(w - cachedViewportW) > 2 || Math.abs(h - stableViewport) > 130) {
+        cachedViewportW = w;
+        stableViewport = h;
+      }
+      sectionMetrics = sections.map(section => ({top: section.offsetTop, height: section.offsetHeight}));
+      docScrollMax = Math.max(1, document.documentElement.scrollHeight - h);
+      towerShotW = towerRaisedShot.clientWidth || w;
+      towerShotH = towerRaisedShot.clientHeight || h;
+      const rawRaisedY = parseFloat(getComputedStyle(towerRaisedShot).objectPosition.split(' ')[1]);
+      towerRaisedPosY = Number.isFinite(rawRaisedY) ? rawRaisedY / 100 : .48;
+      if (towerFinishedShot) {
+        const finParts = getComputedStyle(towerFinishedShot).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+        if (Number.isFinite(finParts[0])) towerFinishedPosX = finParts[0];
+        if (Number.isFinite(finParts[1])) towerFinishedPosY = finParts[1];
+      }
+    }
+    refreshMetrics(true);
     const frameFloorStops = [
       818, 737, 663, 604, 545, 488, 451, 408, 362, 316, 269, 224, 177, 136,
     ].map(y => (y + 185) / 1131);
@@ -136,13 +172,11 @@ export default function Home() {
     function towerClipPercent(imageY) {
       if (imageY <= 0) return 0;
       if (imageY >= 1) return 100;
-      const width = towerRaisedShot.clientWidth || innerWidth;
-      const height = towerRaisedShot.clientHeight || innerHeight;
+      const width = towerShotW || innerWidth;
+      const height = towerShotH || innerHeight;
       const scale = Math.max(width / TOWER_W, height / TOWER_H);
       const renderedHeight = TOWER_H * scale;
-      const rawPosY = parseFloat(getComputedStyle(towerRaisedShot).objectPosition.split(' ')[1]);
-      const posY = Number.isFinite(rawPosY) ? rawPosY / 100 : .48;
-      const top = (height - renderedHeight) * posY;
+      const top = (height - renderedHeight) * towerRaisedPosY;
       return clamp((top + imageY * renderedHeight) / height) * 100;
     }
     let frame = 0;
@@ -190,30 +224,31 @@ export default function Home() {
     }
 
     function render(now = performance.now()) {
-      const viewport = innerHeight;
+      const mobileTouch = coarsePointer.matches || cachedViewportW <= 820;
+      const viewport = mobileTouch ? stableViewport : innerHeight;
       const animate = !reducedMotion.matches;
       site.classList.toggle('cinematic', animate);
+      if (!sectionMetrics.length) refreshMetrics(true);
       const targetScroll = scrollY;
       const elapsed = Math.min(50, Math.max(0, now - previousFrameTime));
       previousFrameTime = now;
-      // Smooth exponential scroll inertia with playback speed cap for fluid skyline & chapter flow.
-      const maxStep = viewport * elapsed / 1150;
+      // Native-feel low-latency smoothing on mobile touch; cinematic damped inertia on desktop wheel/trackpad.
+      const maxStep = viewport * elapsed / (mobileTouch ? 180 : 1150);
       const distance = targetScroll - renderedScroll;
       if (!floorPending) {
-        if (!animate || Math.abs(distance) <= .35) {
+        if (!animate || Math.abs(distance) <= (mobileTouch ? .55 : .35)) {
           renderedScroll = targetScroll;
         } else {
-          const smoothFactor = 1 - Math.exp(-elapsed / 100);
+          const smoothFactor = 1 - Math.exp(-elapsed / (mobileTouch ? 22 : 100));
           const dampedStep = distance * smoothFactor;
           const clampedStep = Math.sign(dampedStep) * Math.min(Math.abs(dampedStep), maxStep);
           renderedScroll += clampedStep;
         }
       }
-      const scrollOffset = targetScroll - renderedScroll;
-      const bounds = sections.map(section => {
-        const {top, height} = section.getBoundingClientRect();
-        return {top: top + scrollOffset, height};
-      });
+      const bounds = sectionMetrics.map(m => ({
+        top: m.top - renderedScroll,
+        height: m.height,
+      }));
       const active = Math.max(0, bounds.findLastIndex(rect => rect.top <= 1));
       const enteringDispatch = active === dispatch - 1;
       const blendRatio = active === 0 ? .42 : enteringDispatch ? .32 : active === dispatch ? .075 : .18;
@@ -255,7 +290,7 @@ export default function Home() {
       quickNav.hidden = visibleChapter === 0;
       header.classList.toggle('tower-header', visibleChapter === tower);
 
-      site.style.setProperty('--progress', (100 * clamp(renderedScroll / Math.max(1, document.documentElement.scrollHeight - viewport))) + '%');
+      site.style.setProperty('--progress', (100 * clamp(renderedScroll / docScrollMax)) + '%');
       site.style.setProperty('--opening-handoff', active === 0 ? blend : 1);
       const visibleId = sections[visibleChapter].id;
       const lightHeader = ['fabrication', 'logistics', 'fleet', 'concrete', 'contact'].includes(visibleId)
@@ -281,9 +316,15 @@ export default function Home() {
             ? (solidWipeNext ? 1 : effectiveBlend)
             : 0;
         const panel = panels[index];
+        const isPanelVisible = opacity > 0 || (section.id === 'fabrication' && animate && active === 0 && blend > 0);
+        if (!isPanelVisible && !wasPanelVisible[index]) {
+          if (chapterLinks[index]) chapterLinks[index].removeAttribute('aria-current');
+          continue;
+        }
+        wasPanelVisible[index] = isPanelVisible;
         panel.inert = animate && index !== visibleChapter;
         panel.style.setProperty('--scene-opacity', opacity);
-        panel.style.setProperty('--scene-visibility', opacity > 0 ? 'visible' : 'hidden');
+        panel.style.setProperty('--scene-visibility', isPanelVisible ? 'visible' : 'hidden');
         // Keep #concrete above #erection while it slides horizontally left to uncover #erection underneath.
         const sceneLayer = index === concrete && active === concrete && concreteSlide > 0
           ? index + 3
@@ -697,13 +738,17 @@ export default function Home() {
     }
 
     function towerImageBounds() {
-      const shot = panels[tower].querySelector('.finished');
+      const shot = towerFinishedShot || panels[tower].querySelector('.finished');
       const rect = shot.getBoundingClientRect();
       const scale = Math.max(rect.width / TOWER_W, rect.height / TOWER_H);
       const width = TOWER_W * scale;
       const height = TOWER_H * scale;
-      const [x, y] = getComputedStyle(shot).objectPosition.split(' ').map(value => parseFloat(value) / 100);
-      return {left: rect.left + (rect.width - width) * x, top: rect.top + (rect.height - height) * y, width, height};
+      return {
+        left: rect.left + (rect.width - width) * towerFinishedPosX,
+        top: rect.top + (rect.height - height) * towerFinishedPosY,
+        width,
+        height,
+      };
     }
 
     function drawFloorHighlight() {
@@ -851,6 +896,36 @@ export default function Home() {
       }
     }
 
+    function handleResize() {
+      refreshMetrics(false);
+      scheduleRender();
+    }
+
+    function handleOrientation() {
+      refreshMetrics(true);
+      scheduleRender();
+    }
+
+    function handleOutsideTap(event) {
+      if (!nav.hidden && !nav.contains(event.target) && !menu.contains(event.target)) {
+        setMenu(false);
+      }
+    }
+
+    function handleSmoothAnchor(event) {
+      const anchor = event.target.closest('a[href^="#"]');
+      if (!anchor || anchor.hasAttribute('data-portal-open')) return;
+      const id = anchor.getAttribute('href').slice(1);
+      if (!id) return;
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+      event.preventDefault();
+      setMenu(false);
+      const top = id === 'top' ? 0 : targetEl.offsetTop;
+      window.scrollTo({top, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+      scheduleRender();
+    }
+
     panels[tower].addEventListener('pointermove', handleTowerPointer);
     panels[tower].addEventListener('pointerleave', clearFloorHover);
     panels[tower].addEventListener('click', selectTowerFloor);
@@ -860,11 +935,15 @@ export default function Home() {
     if (contactBrief) contactBrief.addEventListener('submit', handleContactSubmit);
     menu.addEventListener('click', handleMenu);
     nav.addEventListener('click', handleChapter);
+    site.addEventListener('click', handleSmoothAnchor);
+    document.addEventListener('pointerdown', handleOutsideTap);
     document.addEventListener('keydown', handleEscape);
     document.addEventListener('visibilitychange', scheduleRender);
     window.addEventListener('scroll', handleScroll, {passive: true});
-    window.addEventListener('resize', scheduleRender);
-    reducedMotion.addEventListener('change', scheduleRender);
+    window.addEventListener('resize', handleResize, {passive: true});
+    window.addEventListener('orientationchange', handleOrientation);
+    reducedMotion.addEventListener('change', handleOrientation);
+    coarsePointer.addEventListener('change', handleOrientation);
     render();
 
     return () => {
@@ -880,11 +959,15 @@ export default function Home() {
       cancelAnimationFrame(frame);
       menu.removeEventListener('click', handleMenu);
       nav.removeEventListener('click', handleChapter);
+      site.removeEventListener('click', handleSmoothAnchor);
+      document.removeEventListener('pointerdown', handleOutsideTap);
       document.removeEventListener('keydown', handleEscape);
       document.removeEventListener('visibilitychange', scheduleRender);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', scheduleRender);
-      reducedMotion.removeEventListener('change', scheduleRender);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleOrientation);
+      reducedMotion.removeEventListener('change', handleOrientation);
+      coarsePointer.removeEventListener('change', handleOrientation);
     };
   }, []);
 

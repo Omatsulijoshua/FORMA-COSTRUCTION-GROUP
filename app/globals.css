@@ -3465,3 +3465,358 @@ header{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;
   .forma header .header-signin { padding: 0 10px; font-size: 9.5px; }
   .forma header .menu.header-get-started { padding: 4px 5px 4px 10px; font-size: 9.5px; }
 }
+
+/* ==========================================================================
+   Ultra-Smooth Mobile Scroll & Complete Responsive Polish (All 11 Chapters)
+   ========================================================================== */
+html {
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.cinematic .wrap .panel {
+  contain: layout style paint;
+}
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: auto;
+    touch-action: pan-y;
+  }
+  .forma header .menu-chapters,
+  .forma header .header-signin {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11, 24, 36, 0.86);
+  }
+  .forma header.light .menu-chapters,
+  .forma header.light .header-signin {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .floor-highlight {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Comfortable mobile swipe pacing so every chapter glides effortlessly */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 900px) {
+  .cinematic .wrap {
+    height: calc(var(--duration, 1.1) * 74svh);
+  }
+  .cinematic .wrap:last-child {
+    height: calc((var(--duration, 1.1) * 0.74 + 1) * 100svh);
+  }
+}
+
+@media (max-width: 760px) {
+  .forma header {
+    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  }
+  .forma .brand {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  /* #top Introduction — prevent readout / scroll prompt collision */
+  .forma .intro .intro-readout {
+    left: var(--phone-gutter);
+    bottom: calc(var(--phone-bottom) + 56px);
+  }
+  .forma .intro .intro-readout strong {
+    font-size: clamp(26px, 8vw, 44px);
+  }
+  .forma .intro .scroll {
+    bottom: var(--phone-bottom);
+  }
+
+  /* #structure 14-Storey Tower — unobstructed skyline + thumb-friendly bottom floor dock */
+  .forma .tower .title {
+    top: calc(64px + env(safe-area-inset-top));
+    left: var(--phone-gutter);
+    right: auto;
+    max-width: calc(100vw - 154px);
+  }
+  .forma .tower .title h2 {
+    font-size: clamp(20px, 5.8vw, 32px);
+    line-height: 1.02;
+  }
+  .forma .tower .tower-status {
+    top: calc(64px + env(safe-area-inset-top));
+    right: var(--phone-gutter);
+    width: 118px;
+    min-width: 0;
+    padding: 9px 11px;
+  }
+  .forma .tower .tower-status strong {
+    font-size: 26px;
+  }
+  .forma .tower .floor-picker {
+    top: auto;
+    bottom: var(--phone-bottom);
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    width: auto;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    gap: 8px 10px;
+  }
+  .forma .tower .floor-picker label {
+    font-size: 11px;
+    margin-bottom: -2px;
+  }
+  .forma .tower .floor-picker select {
+    min-height: 44px;
+    font-size: 16px;
+    border-radius: 9px;
+  }
+  .forma .tower .floor-picker button {
+    min-height: 44px;
+    padding: 0 16px;
+    white-space: nowrap;
+  }
+
+  /* #fit-out Interior — full-width sleek HUD along bottom + clean engineer framing */
+  .forma .interior .fit-hud {
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    bottom: var(--phone-bottom);
+    width: auto;
+    max-width: none;
+    padding: 13px 15px;
+    border-radius: 14px;
+  }
+  .forma .interior .fit-hud h2 {
+    font-size: clamp(19px, 5.6vw, 28px);
+  }
+  .forma .interior .fit-lead-rig {
+    height: 50svh;
+    left: 55%;
+  }
+
+  /* #equipment Heavy Lifting — crisp non-overlapping stack */
+  .forma .equipment .equip-hero {
+    top: calc(68px + env(safe-area-inset-top));
+    left: var(--phone-gutter);
+    max-width: calc(100vw - 32px);
+  }
+  .forma .equipment .equip-hero h2 {
+    font-size: clamp(36px, 11vw, 62px);
+  }
+  .forma .equipment .equip-tag {
+    display: none;
+  }
+  .forma .equipment .equip-machine-stage {
+    width: min(86vw, 420px);
+    right: 50%;
+    translate: 50% 0;
+    top: 46%;
+  }
+  .forma .equipment .equip-specs {
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    width: auto;
+    bottom: var(--phone-bottom);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* #fleet Own Fleet — clean spacing between title, truck, and 2x2 ledger */
+  .forma .logistics .fleet-head {
+    top: calc(68px + env(safe-area-inset-top));
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    max-width: none;
+  }
+  .forma .logistics .fleet-head h2 {
+    font-size: clamp(30px, 9.5vw, 52px);
+  }
+  .forma .logistics .fleet-head p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .forma .logistics .fleet-vehicle-stage {
+    width: min(92vw, 460px);
+    bottom: clamp(152px, 24svh, 210px);
+  }
+  .forma .logistics .fleet-ledger {
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    bottom: var(--phone-bottom);
+    gap: 8px;
+  }
+
+  /* #scale Track Record */
+  .forma .scale-scene .scale-layout {
+    padding: calc(74px + env(safe-area-inset-top)) var(--phone-gutter) var(--phone-bottom);
+    gap: 16px;
+  }
+  .forma .scale-scene .scale-giant {
+    font-size: clamp(60px, 21vw, 108px);
+    line-height: 0.88;
+  }
+  .forma .scale-scene .scale-caption {
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+  .forma .scale-scene .scale-row {
+    font-size: 12.5px;
+    padding: 9px 0;
+  }
+
+  /* #concrete — show compact 2x2 spec pills on mobile */
+  .forma .concrete-scene .concrete-grid {
+    padding: calc(70px + env(safe-area-inset-top)) var(--phone-gutter) var(--phone-bottom);
+    gap: 12px;
+    align-content: space-between;
+  }
+  .forma .concrete-scene .concrete-wordmark h2 {
+    font-size: clamp(36px, 11vw, 58px);
+  }
+  .forma .concrete-scene .concrete-wordmark p {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .forma .concrete-scene .concrete-tower {
+    height: 34svh;
+  }
+  .forma .concrete-scene .concrete-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    width: 100%;
+    text-align: left;
+  }
+  .forma .concrete-scene .concrete-specs > div {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(11, 24, 36, 0.06);
+  }
+
+  /* #erection Steel Erection — crane in upper half, copy cleanly below */
+  .forma .engineering .crane {
+    top: calc(62px + env(safe-area-inset-top));
+    left: 4vw;
+    width: 92vw;
+    height: 44svh;
+  }
+  .forma .engineering .beam-diagram {
+    width: clamp(120px, 34vw, 170px);
+  }
+  .forma .engineering .engine-copy {
+    left: var(--phone-gutter);
+    right: var(--phone-gutter);
+    bottom: calc(var(--phone-bottom) + 12px);
+    width: auto;
+  }
+  .forma .engineering .engine-copy h2 {
+    font-size: clamp(32px, 10vw, 54px);
+  }
+  .forma .engineering .engine-copy p {
+    font-size: 13.5px;
+  }
+  .forma .engineering .lift-steps {
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  /* #contact Finale — scrollable inside panel when mobile keyboard opens, 16px inputs (no iOS zoom) */
+  .forma .contact-scene .contact-layout {
+    padding: calc(74px + env(safe-area-inset-top)) var(--phone-gutter) calc(var(--phone-bottom) + 16px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    align-items: start;
+  }
+  .forma .contact-scene .contact-copy {
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .forma .contact-scene .contact-copy h2 {
+    font-size: clamp(38px, 12.5vw, 66px);
+    line-height: 0.88;
+  }
+  .forma .contact-scene .contact-actions {
+    gap: 10px;
+  }
+  .forma .contact-scene .contact-brief input {
+    min-height: 46px;
+    font-size: 16px;
+    padding: 0 14px;
+  }
+  .forma .contact-scene .contact-brief button {
+    min-height: 46px;
+    width: 100%;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .forma .interior .fit-crew-pin { display: none; }
+  .forma .dispatch .trades-grid { gap: 6px; }
+  .forma .dispatch .trade-card {
+    padding: 9px 8px;
+    min-height: 88px;
+    border-radius: 10px;
+  }
+  .forma .dispatch .trade-illustration { width: 38px; height: 24px; }
+  .forma .dispatch .trade-card h4 { font-size: 11.5px; line-height: 1.15; }
+  .forma .dispatch .trade-arrow { width: 20px; height: 20px; font-size: 10px; }
+  .forma .dispatch .metrics-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .forma .dispatch .metric-value { font-size: clamp(20px, 6.4vw, 26px); }
+  .forma .dispatch .metrics-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .forma .dispatch .metrics-cta-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .forma .dispatch .dispatch-strip {
+    gap: 6px;
+    font-size: 8.5px;
+  }
+  .forma .contact-scene .contact-btn,
+  .forma .contact-scene .contact-secondary-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 390px) {
+  .forma header { padding: max(8px, env(safe-area-inset-top)) 10px 8px; }
+  .forma .brand { font-size: 17px; }
+  .forma header .header-actions { gap: 4px; }
+  .forma header .menu-chapters { min-width: 40px; padding: 0 9px; min-height: 40px; }
+  .forma header .header-signin { padding: 0 9px; font-size: 9px; min-height: 40px; }
+  .forma header .menu.header-get-started { padding: 4px 5px 4px 9px; font-size: 9px; min-height: 40px; }
+  .forma header .menu::after { inline-size: 14px; block-size: 14px; }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+  .forma .tower .floor-picker {
+    left: auto;
+    right: var(--phone-gutter);
+    width: 240px;
+  }
+  .forma .interior .fit-hud {
+    max-width: 340px;
+  }
+  .forma .equipment .equip-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .forma .logistics .fleet-ledger {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
