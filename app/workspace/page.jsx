@@ -142,13 +142,13 @@ export default function WorkspacePage() {
       <main className="portal-container">
         {!authChecked ? (
           <div className="portal-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
-            <p style={{ margin: 0, color: '#5b6c75' }}>Loading FORMA Workspace...</p>
+            <p className="portal-muted" style={{ margin: 0 }}>Loading FORMA Workspace...</p>
           </div>
         ) : !user ? (
           <div className="portal-card" style={{ maxWidth: '540px', margin: '36px auto', textAlign: 'center', padding: '42px 30px' }}>
             <div className="auth-eyebrow" style={{ justifyContent: 'center' }}>Restricted Portal</div>
             <h1 style={{ margin: '0 0 8px', fontSize: '28px', fontWeight: 800 }}>Sign in to access Workspace</h1>
-            <p style={{ margin: '0 0 24px', color: '#586972' }}>
+            <p className="portal-muted" style={{ margin: '0 0 24px' }}>
               Your FORMA Workspace houses live structural quotes, active tower lifts, and heavy fleet schedules.
             </p>
             <div className="portal-btn-row" style={{ justifyContent: 'center' }}>
@@ -265,17 +265,17 @@ export default function WorkspacePage() {
                     <tbody>
                       {quotes.length === 0 ? (
                         <tr>
-                          <td colSpan={6} style={{ textAlign: 'center', color: '#647680', padding: '28px' }}>
+                          <td colSpan={6} className="portal-muted" style={{ textAlign: 'center', padding: '28px' }}>
                             No quote requests yet. Click &ldquo;Submit Quote Request&rdquo; to create one.
                           </td>
                         </tr>
                       ) : (
                         quotes.map((q) => (
                           <tr key={q.id}>
-                            <td style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#1a5e4b' }}>{q.id}</td>
+                            <td style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#ff8a62' }}>{q.id}</td>
                             <td>
                               <div style={{ fontWeight: 700 }}>{q.name}</div>
-                              <div style={{ fontSize: '12.5px', color: '#61737c' }}>
+                              <div className="portal-muted" style={{ fontSize: '12.5px' }}>
                                 {q.company} · {q.email}
                               </div>
                             </td>
@@ -284,7 +284,7 @@ export default function WorkspacePage() {
                             </td>
                             <td style={{ maxWidth: '300px' }}>
                               <div>{q.scope}</div>
-                              <div style={{ fontSize: '12px', color: '#667881', marginTop: '2px' }}>
+                              <div className="portal-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
                                 {q.storeys} · {q.tonnage}
                               </div>
                             </td>
@@ -340,18 +340,18 @@ export default function WorkspacePage() {
                       <p style={{ margin: 0 }}>
                         {p.location} · <strong>{p.scale}</strong>
                       </p>
-                      <div style={{ fontSize: '13px', color: '#455861', display: 'flex', justifyContent: 'space-between' }}>
+                      <div style={{ fontSize: '13px', color: '#c4d5e0', display: 'flex', justifyContent: 'space-between' }}>
                         <span>Current Stage: <strong>{p.activeFloor}</strong></span>
                         <strong>{p.progress}%</strong>
                       </div>
                       <div className="progress-bar-track">
                         <div className="progress-bar-fill" style={{ width: `${Math.min(100, Math.max(4, p.progress))}%` }} />
                       </div>
-                      <div style={{ fontSize: '12.5px', color: '#61747d', display: 'flex', justifyContent: 'space-between', marginTop: '4px' }}>
+                      <div className="portal-muted" style={{ fontSize: '12.5px', display: 'flex', justifyContent: 'space-between', marginTop: '4px' }}>
                         <span>Cranes Assigned: {p.cranesAssigned}</span>
                         <Link
                           href={`/services/${p.trade.toLowerCase().includes('concrete') ? 'concrete' : p.trade.toLowerCase().includes('civil') ? 'civil' : 'steel'}`}
-                          style={{ color: '#1a5e4b', fontWeight: 700 }}
+                          className="portal-accent-link"
                         >
                           Trade Specs →
                         </Link>
@@ -425,7 +425,7 @@ export default function WorkspacePage() {
             if (e.target === e.currentTarget && !projSaving) setProjectModalOpen(false);
           }}
         >
-          <div className="google-modal" style={{ maxWidth: '480px' }}>
+          <div className="google-modal portal-modal-dark" style={{ maxWidth: '480px' }}>
             <div className="google-modal-head">
               <div className="google-modal-title" id="new-proj-title">
                 <span>Add Build Project</span>

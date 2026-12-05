@@ -3829,31 +3829,39 @@ body {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: #f5f7f6;
+  background: #0b1824;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 .fp-overlay[hidden] { display: none !important; }
-.fp-mobile-strip { display: none; gap: 6px; padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); background: #fff; border-bottom: 1px solid #e3e8e6; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.fp-mobile-strip { display: none; gap: 6px; padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); background: rgba(11, 24, 36, 0.94); border-bottom: 1px solid rgba(148, 178, 198, 0.2); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .fp-mobile-strip::-webkit-scrollbar { display: none; }
-.fp-mobile-strip button { flex: 0 0 auto; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid #d5dde0; background: #f8faf9; color: #16262f; font-size: 13px; font-weight: 700; cursor: pointer; }
-@media (max-width: 780px) { .fp-mobile-strip { display: flex; } }
+.fp-mobile-strip button { flex: 0 0 auto; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(148, 178, 198, 0.34); background: rgba(16, 34, 48, 0.85); color: #edf0ee; font: 700 11px/1 Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 820px) { .fp-mobile-strip { display: flex; } }
 
 /* ==========================================================================
-   FORMA Construction Group — Portal, Auth, Quote, Services & Workspace Styles
-   Scoped strictly to .portal-shell / .auth-shell so the 3D showcase (/) stays
-   100% isolated and untouched.
+   FORMA Construction Group — Unified Dark Steel Architectural Portal Styles
+   Matches the main 3D Showcase palette (#0b1824 steel ink, #173c54 blueprint
+   gradient, #ff653a safety orange, #edf0ee paper, Consolas monospace eyebrows)
+   while keeping .forma (/) 100% isolated.
    ========================================================================== */
 
 .portal-shell {
   min-height: 100svh;
-  background: #f5f7f6;
-  color: #102029;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  position: relative;
+  background:
+    linear-gradient(rgba(116, 145, 167, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 145, 167, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse at 65% 8%, #173c54 0%, #0d2130 48%, #0b1824 100%);
+  background-size: 64px 64px, 64px 64px, 100% 100%;
+  background-attachment: fixed;
+  color: #edf0ee;
+  font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .portal-shell *,
@@ -3862,24 +3870,25 @@ body {
   box-sizing: border-box;
 }
 
-/* Override global showcase fixed header rule safely */
+/* Unified FORMA Header — matches 3D showcase brand, quick-nav pill & CTA dot */
 .portal-shell header.portal-header {
   position: sticky;
   top: 0;
   inset: auto;
   z-index: 60;
   width: 100%;
-  padding: 0 4vw;
+  max-width: 100%;
+  padding: 0 clamp(16px, 4vw, 48px);
   min-height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  background: rgba(255, 255, 255, 0.94);
+  gap: 14px;
+  background: rgba(11, 24, 36, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid #e3e8e6;
-  color: #0b1824;
+  border-bottom: 1px solid rgba(135, 154, 172, 0.2);
+  color: #edf0ee;
   pointer-events: auto;
 }
 
@@ -3887,12 +3896,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: -0.06em;
-  color: #0b1824;
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: -0.075em;
+  color: #f4f6f5;
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .portal-brand b {
@@ -3904,25 +3914,33 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 4px 8px;
-  border-radius: 6px;
-  background: #edf3f0;
-  color: #1a5e4b;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 101, 58, 0.4);
+  background: rgba(255, 101, 58, 0.12);
+  color: #ff9c7d;
 }
 
+/* Matches .quick-nav pill bar from the 3D showcase */
 .portal-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(135, 154, 172, 0.34);
+  border-radius: 999px;
+  background: rgba(11, 24, 36, 0.56);
+  min-width: 0;
 }
 
 .portal-nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 9px 14px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #3a4c56;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font: 700 10.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c8d7e0;
   text-decoration: none;
   transition: background 0.18s ease, color 0.18s ease;
   white-space: nowrap;
@@ -3930,26 +3948,29 @@ body {
 
 .portal-nav-link:hover,
 .portal-nav-link.active {
-  background: #edf3f0;
-  color: #0f3b2f;
+  background: #edf0ee;
+  color: #0b1824;
 }
 
 .portal-header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
+/* Unified FORMA Pill Buttons */
 .portal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 10px;
-  font-size: 14.5px;
-  font-weight: 600;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 800 11.5px/1 Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -3957,98 +3978,126 @@ body {
   white-space: nowrap;
 }
 
+.portal-btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 10.5px;
+}
+
 .portal-btn:active {
   transform: translateY(1px);
 }
 
 .portal-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.portal-btn-primary {
-  background: #1a5e4b;
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(26, 94, 75, 0.2);
-}
-
-.portal-btn-primary:hover:not(:disabled) {
-  background: #144c3c;
-  box-shadow: 0 6px 16px rgba(26, 94, 75, 0.26);
-}
-
+/* Primary & Accent = FORMA Safety Orange (matching Get a quote / Enter inside) */
+.portal-btn-primary,
 .portal-btn-accent {
   background: #ff653a;
-  color: #ffffff;
-  box-shadow: 0 2px 10px rgba(255, 101, 58, 0.28);
+  color: #0b1824;
+  box-shadow: 0 8px 22px rgba(255, 101, 58, 0.28);
 }
 
+.portal-btn-primary:hover:not(:disabled),
 .portal-btn-accent:hover:not(:disabled) {
-  background: #e85328;
+  background: #ff7c54;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(255, 101, 58, 0.38);
+}
+
+/* Signature FORMA header pill with orange dot (exact match to 3D showcase Get Started) */
+.portal-btn-forma {
+  background: #101b23;
+  color: #f4f6f5;
+  border-color: #4b5d69;
+  padding: 4px 6px 4px 14px;
+  gap: 8px;
+}
+
+.portal-btn-forma::after {
+  content: "";
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff653a;
+}
+
+.portal-btn-forma:hover:not(:disabled) {
+  background: #1d313f;
+  border-color: #ff653a;
 }
 
 .portal-btn-dark {
-  background: #0b1824;
-  color: #ffffff;
+  background: #09131c;
+  color: #f4f6f5;
+  border-color: rgba(148, 178, 198, 0.28);
 }
 
 .portal-btn-dark:hover:not(:disabled) {
-  background: #173044;
+  background: #132838;
+  border-color: #ff653a;
+  transform: translateY(-1px);
 }
 
 .portal-btn-outline {
-  background: #ffffff;
-  color: #16242d;
-  border-color: #d4dce0;
+  background: rgba(16, 34, 48, 0.65);
+  color: #eef3f5;
+  border-color: rgba(166, 192, 210, 0.36);
 }
 
 .portal-btn-outline:hover:not(:disabled) {
-  background: #f4f7f6;
-  border-color: #adb9c0;
+  background: #edf0ee;
+  border-color: #edf0ee;
+  color: #0b1824;
+  transform: translateY(-1px);
 }
 
 .portal-btn-ghost {
   background: transparent;
-  color: #2c3e48;
+  color: #d6e2ea;
   border-color: transparent;
 }
 
 .portal-btn-ghost:hover:not(:disabled) {
-  background: #edf2f0;
-  color: #0b1824;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .portal-user-pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 5px 14px 5px 6px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 13px 4px 5px;
   border-radius: 999px;
-  background: #edf4f1;
-  border: 1px solid #cce0d7;
-  color: #113a2e;
-  font-size: 13.5px;
-  font-weight: 700;
+  background: rgba(255, 101, 58, 0.14);
+  border: 1px solid rgba(255, 101, 58, 0.45);
+  color: #ffffff;
+  font: 700 11px/1 Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: background 0.18s ease;
 }
 
 .portal-user-pill:hover {
-  background: #e0eee8;
+  background: rgba(255, 101, 58, 0.26);
 }
 
 .portal-avatar {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #1a5e4b;
-  color: #ffffff;
+  background: #ff653a;
+  color: #0b1824;
   display: grid;
   place-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  font-weight: 900;
 }
 
 .portal-burger {
@@ -4057,10 +4106,10 @@ body {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  border: 1px solid #d4dce0;
-  background: #ffffff;
-  color: #0b1824;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 192, 210, 0.35);
+  background: rgba(16, 34, 48, 0.85);
+  color: #edf0ee;
   cursor: pointer;
 }
 
@@ -4069,27 +4118,30 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 16px 4vw 22px;
-  background: #ffffff;
-  border-bottom: 1px solid #e3e8e6;
-  box-shadow: 0 12px 30px rgba(11, 24, 36, 0.08);
+  background: rgba(11, 24, 36, 0.97);
+  border-bottom: 1px solid rgba(148, 178, 198, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .portal-mobile-drawer.open {
   display: flex;
 }
 
+.portal-mobile-drawer .portal-nav-link {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
 /* ==========================================================================
-   AUTH PAGES (/login & /signup) — Exact match to Reference Screenshot
+   AUTH PAGES (/login & /signup) — FORMA Blueprint Canvas + Clean Sign In Card
    ========================================================================== */
 .auth-main {
   flex: 1;
   display: grid;
   place-items: center;
   padding: 40px 20px 64px;
-  background:
-    radial-gradient(circle at 18% 12%, rgba(26, 94, 75, 0.07), transparent 44%),
-    radial-gradient(circle at 86% 85%, rgba(255, 101, 58, 0.06), transparent 42%),
-    #f7f9f8;
+  background: transparent;
 }
 
 .auth-wrap {
@@ -4099,10 +4151,11 @@ body {
 
 .auth-card {
   background: #ffffff;
-  border: 1px solid #e3e8e6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   padding: 36px 34px 32px;
-  box-shadow: 0 18px 46px rgba(11, 24, 36, 0.06), 0 2px 6px rgba(11, 24, 36, 0.03);
+  box-shadow: 0 28px 64px rgba(3, 10, 16, 0.55), 0 0 0 1px rgba(255, 101, 58, 0.12);
+  color: #111c21;
 }
 
 .auth-header {
@@ -4114,9 +4167,9 @@ body {
   align-items: center;
   gap: 8px;
   font: 700 11px/1 Consolas, monospace;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #1a5e4b;
+  color: #ff653a;
   margin-bottom: 10px;
 }
 
@@ -4124,22 +4177,25 @@ body {
   content: "";
   width: 7px;
   height: 7px;
-  border-radius: 2px;
   background: #ff653a;
+}
+
+.auth-card .auth-eyebrow {
+  color: #16493b;
 }
 
 .auth-header h1 {
   margin: 0 0 6px;
   font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #111c21;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #0b1824;
 }
 
 .auth-header p {
   margin: 0;
   font-size: 14.5px;
-  color: #5c6c73;
+  color: #53646d;
 }
 
 .auth-form {
@@ -4161,8 +4217,13 @@ body {
 }
 
 .auth-label {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
+  color: #c9d8e2;
+}
+
+.auth-card .auth-label,
+.google-modal .auth-label {
   color: #152126;
 }
 
@@ -4172,10 +4233,8 @@ body {
   align-items: center;
 }
 
-.auth-input,
-.portal-input,
-.portal-select,
-.portal-textarea {
+/* Light inputs strictly inside .auth-card and .google-modal */
+.auth-input {
   width: 100%;
   min-height: 48px;
   padding: 12px 15px;
@@ -4189,18 +4248,47 @@ body {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.auth-input::placeholder,
-.portal-input::placeholder,
-.portal-textarea::placeholder {
+.auth-input::placeholder {
   color: #7c8b92;
 }
 
-.auth-input:focus,
+.auth-input:focus {
+  border-color: #1a5e4b;
+  box-shadow: 0 0 0 3.5px rgba(26, 94, 75, 0.14);
+}
+
+/* Dark architectural inputs inside portal cards (/quote, /workspace) */
+.portal-input,
+.portal-select,
+.portal-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid rgba(148, 178, 198, 0.3);
+  border-radius: 10px;
+  background: #0a1722;
+  color: #f0f4f7;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.portal-input::placeholder,
+.portal-textarea::placeholder {
+  color: #7890a0;
+}
+
 .portal-input:focus,
 .portal-select:focus,
 .portal-textarea:focus {
-  border-color: #1a5e4b;
-  box-shadow: 0 0 0 3.5px rgba(26, 94, 75, 0.14);
+  border-color: #ff653a;
+  box-shadow: 0 0 0 3px rgba(255, 101, 58, 0.2);
+}
+
+.portal-select option {
+  background: #0b1824;
+  color: #edf0ee;
 }
 
 .auth-password-toggle {
@@ -4221,7 +4309,7 @@ body {
   color: #142228;
 }
 
-/* Primary emerald/forest button matching uploaded image exactly */
+/* Primary button inside .auth-card (matches user's Sign In screenshot) */
 .auth-submit-btn {
   width: 100%;
   min-height: 52px;
@@ -4241,12 +4329,27 @@ body {
   gap: 10px;
   cursor: pointer;
   transition: background 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
-  box-shadow: 0 2px 6px rgba(26, 94, 75, 0.18);
+  box-shadow: 0 2px 8px rgba(26, 94, 75, 0.22);
 }
 
 .auth-submit-btn:hover:not(:disabled) {
   background: #144d3d;
-  box-shadow: 0 6px 16px rgba(26, 94, 75, 0.24);
+  box-shadow: 0 6px 18px rgba(26, 94, 75, 0.3);
+}
+
+/* Inside dark portal cards (e.g. /quote), make submit button match FORMA safety orange */
+.portal-card .auth-submit-btn {
+  border-radius: 999px;
+  background: #ff653a;
+  color: #0b1824;
+  font: 800 12.5px/1 Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(255, 101, 58, 0.3);
+}
+
+.portal-card .auth-submit-btn:hover:not(:disabled) {
+  background: #ff7c54;
 }
 
 .auth-submit-btn:active:not(:disabled) {
@@ -4254,7 +4357,7 @@ body {
 }
 
 .auth-submit-btn:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: wait;
 }
 
@@ -4276,7 +4379,6 @@ body {
   background: #e2e7e5;
 }
 
-/* Crisp Google OAuth button matching uploaded image */
 .auth-google-btn {
   width: 100%;
   min-height: 52px;
@@ -4302,29 +4404,30 @@ body {
   box-shadow: 0 3px 10px rgba(11, 24, 36, 0.06);
 }
 
-.auth-google-btn:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
 .auth-alert {
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 16px;
 }
 
 .auth-alert-error {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.auth-card .auth-alert-error {
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #991b1b;
 }
 
 .auth-alert-success {
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
 }
 
 .auth-demo-box {
@@ -4378,16 +4481,16 @@ body {
 .auth-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
-/* Google Account Picker Modal */
+/* Google Account Picker Modal (stays crisp light Google style) */
 .google-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(11, 24, 36, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(5, 12, 19, 0.72);
+  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 18px;
@@ -4399,9 +4502,29 @@ body {
   background: #ffffff;
   border-radius: 16px;
   border: 1px solid #dfe6e9;
-  box-shadow: 0 24px 60px rgba(11, 24, 36, 0.25);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   color: #152126;
+}
+
+/* Dark Steel Modal variant (Workspace Add Project modal) */
+.portal-modal-dark {
+  background: #0f2130;
+  border: 1px solid rgba(148, 178, 198, 0.28);
+  color: #edf0ee;
+}
+
+.portal-modal-dark .google-modal-head {
+  border-bottom-color: rgba(148, 178, 198, 0.2);
+}
+
+.portal-modal-dark .google-modal-close {
+  background: rgba(255, 255, 255, 0.08);
+  color: #edf0ee;
+}
+
+.portal-modal-dark .auth-label {
+  color: #c9d8e2;
 }
 
 .google-modal-head {
@@ -4417,7 +4540,7 @@ body {
   align-items: center;
   gap: 10px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .google-modal-close {
@@ -4498,13 +4621,15 @@ body {
 
 .portal-hero-banner {
   position: relative;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b1824 0%, #153447 58%, #1a5e4b 100%);
+  background: linear-gradient(135deg, rgba(22, 54, 76, 0.92) 0%, rgba(11, 24, 36, 0.96) 65%, rgba(16, 36, 52, 0.95) 100%);
+  border: 1px solid rgba(148, 178, 198, 0.24);
+  border-top: 2px solid #ff653a;
   color: #f4f7f6;
-  padding: clamp(28px, 5vw, 54px);
-  margin-bottom: 34px;
-  box-shadow: 0 18px 45px rgba(11, 24, 36, 0.14);
+  padding: clamp(28px, 5vw, 52px);
+  margin-bottom: 32px;
+  box-shadow: 0 22px 54px rgba(3, 10, 16, 0.45);
 }
 
 .portal-hero-banner::after {
@@ -4512,8 +4637,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(148, 178, 198, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 178, 198, 0.07) 1px, transparent 1px);
   background-size: 46px 46px;
   pointer-events: none;
 }
@@ -4521,39 +4646,41 @@ body {
 .portal-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .portal-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font: 700 11px/1 Consolas, monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ff8a66;
-  margin-bottom: 12px;
+  color: #ff916b;
+  margin-bottom: 14px;
 }
 
 .portal-eyebrow::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: #ff653a;
 }
 
 .portal-hero-banner h1 {
   margin: 0 0 14px;
-  font-size: clamp(32px, 4.8vw, 56px);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-size: clamp(34px, 5.2vw, 62px);
+  font-weight: 950;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
 .portal-hero-banner p {
-  margin: 0 0 24px;
-  font-size: clamp(15px, 1.4vw, 17px);
-  color: #cedbe2;
+  margin: 0 0 26px;
+  font-size: clamp(15px, 1.35vw, 17px);
+  color: #bfd0db;
   max-width: 58ch;
 }
 
@@ -4582,47 +4709,74 @@ body {
 }
 
 .portal-card {
-  background: #ffffff;
-  border: 1px solid #e1e7e5;
+  background: rgba(13, 28, 40, 0.88);
+  border: 1px solid rgba(148, 178, 198, 0.22);
   border-radius: 16px;
   padding: 26px;
-  box-shadow: 0 6px 20px rgba(11, 24, 36, 0.04);
+  box-shadow: 0 14px 36px rgba(4, 12, 18, 0.34);
   display: flex;
   flex-direction: column;
   gap: 12px;
+  color: #edf0ee;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .portal-card-hover:hover {
   transform: translateY(-3px);
-  border-color: #1a5e4b;
-  box-shadow: 0 14px 30px rgba(11, 24, 36, 0.08);
+  border-color: #ff653a;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
 .portal-card-num {
-  font: 700 12px/1 Consolas, monospace;
-  letter-spacing: 0.12em;
-  color: #ff653a;
+  font: 700 11px/1.2 Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff784c;
 }
 
 .portal-card h2,
 .portal-card h3 {
   margin: 0;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #0e1e29;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #f6f8f7;
 }
 
 .portal-card p {
   margin: 0;
   font-size: 14.5px;
-  color: #53646d;
+  color: #a9becb;
   flex: 1;
 }
 
+.portal-muted {
+  color: #93aab8;
+}
+
+.portal-summary-box {
+  background: rgba(9, 20, 30, 0.85);
+  border: 1px solid rgba(148, 178, 198, 0.24);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #dbe6ed;
+}
+
+.portal-accent-link {
+  color: #ff7c52;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portal-accent-link:hover {
+  text-decoration: underline;
+}
+
 .portal-section-title {
-  margin: 40px 0 18px;
+  margin: 42px 0 18px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -4632,15 +4786,16 @@ body {
 
 .portal-section-title h2 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #0b1824;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 950;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
 .portal-section-title p {
   margin: 4px 0 0;
-  color: #5b6c75;
+  color: #9cb2c0;
   font-size: 14.5px;
 }
 
@@ -4648,18 +4803,19 @@ body {
 .service-hero-split {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
+  gap: 24px;
   align-items: stretch;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .service-photo-card {
   position: relative;
   min-height: 320px;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #0b1824;
-  box-shadow: 0 16px 38px rgba(11, 24, 36, 0.14);
+  background: #09131c;
+  border: 1px solid rgba(148, 178, 198, 0.24);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
 }
 
 .service-photo-card img {
@@ -4680,51 +4836,54 @@ body {
   min-height: 42px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid #d4dde0;
-  background: #ffffff;
-  color: #273943;
-  font-size: 13.5px;
-  font-weight: 700;
+  border: 1px solid rgba(148, 178, 198, 0.3);
+  background: rgba(13, 28, 40, 0.84);
+  color: #cbd9e2;
+  font: 700 11.5px/1 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   text-decoration: none;
+  cursor: pointer;
   transition: all 0.16s ease;
 }
 
 .service-tab:hover {
-  border-color: #1a5e4b;
-  color: #1a5e4b;
-}
-
-.service-tab.active {
-  background: #0b1824;
-  border-color: #0b1824;
+  border-color: #ff653a;
   color: #ffffff;
 }
 
+.service-tab.active {
+  background: #ff653a;
+  border-color: #ff653a;
+  color: #0b1824;
+}
+
 .kpi-tile {
-  background: #ffffff;
-  border: 1px solid #e1e7e5;
+  background: rgba(13, 28, 40, 0.88);
+  border: 1px solid rgba(148, 178, 198, 0.22);
+  border-top: 2px solid rgba(255, 101, 58, 0.55);
   border-radius: 14px;
   padding: 20px;
 }
 
 .kpi-tile span {
   display: block;
-  font: 700 11px/1.2 Consolas, monospace;
-  letter-spacing: 0.12em;
+  font: 700 10.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #63757e;
+  color: #93aab8;
   margin-bottom: 8px;
 }
 
 .kpi-tile strong {
   display: block;
-  font-size: clamp(22px, 2.4vw, 30px);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  color: #0b1824;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 950;
+  letter-spacing: -0.05em;
+  color: #ffffff;
 }
 
 /* Workspace Table & Badges */
@@ -4733,38 +4892,40 @@ body {
   flex-wrap: wrap;
   gap: 8px;
   margin: 26px 0 20px;
-  border-bottom: 1px solid #dfe6e4;
+  border-bottom: 1px solid rgba(148, 178, 198, 0.22);
   padding-bottom: 12px;
 }
 
 .portal-tab-btn {
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #4b5d66;
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 178, 198, 0.24);
+  background: rgba(13, 28, 40, 0.65);
+  color: #b7cad6;
+  font: 700 11px/1 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.16s ease;
 }
 
 .portal-tab-btn:hover {
-  background: #eaf1ee;
-  color: #0e241d;
+  border-color: #ff653a;
+  color: #ffffff;
 }
 
 .portal-tab-btn.active {
-  background: #1a5e4b;
-  color: #ffffff;
+  background: #ff653a;
+  border-color: #ff653a;
+  color: #0b1824;
 }
 
 .portal-table-wrap {
   width: 100%;
   overflow-x: auto;
-  background: #ffffff;
-  border: 1px solid #e1e7e5;
+  background: rgba(12, 25, 36, 0.9);
+  border: 1px solid rgba(148, 178, 198, 0.22);
   border-radius: 16px;
 }
 
@@ -4778,18 +4939,18 @@ body {
 .portal-table th {
   text-align: left;
   padding: 14px 16px;
-  font: 700 11px/1.2 Consolas, monospace;
-  letter-spacing: 0.1em;
+  font: 700 10.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5d7079;
-  background: #f8faf9;
-  border-bottom: 1px solid #e4eae8;
+  color: #8fa6b5;
+  background: rgba(9, 20, 30, 0.9);
+  border-bottom: 1px solid rgba(148, 178, 198, 0.2);
 }
 
 .portal-table td {
   padding: 15px 16px;
-  border-bottom: 1px solid #eef2f1;
-  color: #16262f;
+  border-bottom: 1px solid rgba(148, 178, 198, 0.12);
+  color: #e6eef2;
   vertical-align: middle;
 }
 
@@ -4801,55 +4962,63 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+  font: 700 10.5px/1 Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .status-Approved,
 .status-Complete {
-  background: #e6f6ee;
-  color: #126142;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.36);
+  color: #86efac;
 }
 
 .status-InReview,
 .status-Active {
-  background: #fff3eb;
-  color: #b8421a;
+  background: rgba(255, 101, 58, 0.2);
+  border: 1px solid rgba(255, 101, 58, 0.45);
+  color: #ffa585;
 }
 
 .status-Pending,
 .status-Mobilizing {
-  background: #eef2f6;
-  color: #364e63;
+  background: rgba(148, 178, 198, 0.18);
+  border: 1px solid rgba(148, 178, 198, 0.35);
+  color: #cde0ec;
 }
 
 .progress-bar-track {
   width: 100%;
-  height: 8px;
+  height: 7px;
   border-radius: 999px;
-  background: #e7eeec;
+  background: rgba(148, 178, 198, 0.2);
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1a5e4b, #ff653a);
+  background: linear-gradient(90deg, #ff653a, #ff9c6e);
 }
 
 .portal-footer {
-  padding: 24px 4vw;
-  border-top: 1px solid #e2e8e6;
-  background: #ffffff;
-  color: #5b6d76;
+  padding: 24px clamp(16px, 4vw, 48px);
+  border-top: 1px solid rgba(148, 178, 198, 0.18);
+  background: rgba(9, 19, 28, 0.92);
+  color: #8ea5b3;
   font-size: 13px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.portal-footer strong {
+  color: #f4f6f5;
 }
 
 .portal-footer-links {
@@ -4859,17 +5028,19 @@ body {
 }
 
 .portal-footer-links a {
-  color: #2f434d;
-  font-weight: 600;
+  color: #c2d4df;
+  font: 700 11px/1 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
 .portal-footer-links a:hover {
-  color: #1a5e4b;
+  color: #ff653a;
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .portal-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4881,7 +5052,7 @@ body {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 820px) {
   .portal-shell header.portal-header {
     padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
     min-height: 62px;
@@ -6140,7 +6311,7 @@ body {
     const u = state.user;
     return `
       <header class="portal-header">
-        <a href="#top" class="portal-brand" data-portal-close=""><span>FORMA<b>.</b></span><span class="portal-brand-tag">PORTAL</span></a>
+        <a href="#top" class="portal-brand" data-portal-close=""><span>F<b>O</b>RMA</span></a>
         <nav class="portal-nav">
           <a href="#top" class="portal-nav-link" data-portal-close="">← 3D Showcase</a>
           <a href="#services" class="portal-nav-link ${currentView === 'service' ? 'active' : ''}" data-portal-open="service:steel">Services</a>
@@ -6152,8 +6323,8 @@ body {
           ${u
             ? `<button type="button" class="portal-user-pill" data-portal-open="workspace"><span class="portal-avatar">${esc(u.name.slice(0,2).toUpperCase())}</span><span>${esc(u.name.split(' ')[0])}</span></button>
                <button type="button" class="portal-btn portal-btn-outline" data-portal-logout="">Sign Out</button>`
-            : `<button type="button" class="portal-btn portal-btn-ghost" data-portal-open="login">Sign In</button>
-               <button type="button" class="portal-btn portal-btn-primary" data-portal-open="signup">Create Account</button>`
+            : `<button type="button" class="portal-btn portal-btn-ghost portal-btn-sm" data-portal-open="login">Sign In</button>
+               <button type="button" class="portal-btn portal-btn-forma portal-btn-sm" data-portal-open="signup">Create Account</button>`
           }
           <button type="button" class="portal-btn portal-btn-outline" data-portal-close="" aria-label="Close portal">✕</button>
         </div>
@@ -6324,7 +6495,7 @@ body {
             <span class="status-badge status-Approved" style="align-self:flex-start">✓ Received &amp; Logged</span>
             <h1 style="margin:6px 0">Quote Reference: ${esc(lastQuote.id)}</h1>
             <p>Thank you, <strong>${esc(lastQuote.name)}</strong>. Your <strong>${esc(lastQuote.trade)}</strong> request has been logged for review.</p>
-            <div style="background:#f5f8f7;border:1px solid #dce6e1;border-radius:12px;padding:16px;display:grid;gap:6px;font-size:14px">
+            <div class="portal-summary-box">
               <div><strong>Email:</strong> ${esc(lastQuote.email)}</div>
               <div><strong>Trade:</strong> ${esc(lastQuote.trade)}</div>
               <div><strong>Scale / Tonnage:</strong> ${esc(lastQuote.storeys)} · ${esc(lastQuote.tonnage)}</div>
@@ -6424,8 +6595,8 @@ body {
               <tbody>
                 ${state.quotes.map(q => `
                   <tr>
-                    <td style="font-family:Consolas,monospace;font-weight:700;color:#1a5e4b">${esc(q.id)}</td>
-                    <td><strong>${esc(q.name)}</strong><div style="font-size:12px;color:#62747d">${esc(q.email)}</div></td>
+                    <td style="font-family:Consolas,monospace;font-weight:700;color:#ff8a62">${esc(q.id)}</td>
+                    <td><strong>${esc(q.name)}</strong><div style="font-size:12px;color:#93aab8">${esc(q.email)}</div></td>
                     <td><strong>${esc(q.trade)}</strong></td>
                     <td>${esc(q.scope)}</td>
                     <td>

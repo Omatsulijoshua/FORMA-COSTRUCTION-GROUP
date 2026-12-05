@@ -105,17 +105,7 @@ export default function QuoteFormClient() {
                 <strong>{createdQuote.email}</strong> within 24 business hours.
               </p>
 
-              <div
-                style={{
-                  background: '#f5f8f7',
-                  border: '1px solid #dce6e1',
-                  borderRadius: '12px',
-                  padding: '16px 18px',
-                  display: 'grid',
-                  gap: '8px',
-                  fontSize: '14px',
-                }}
-              >
+              <div className="portal-summary-box">
                 <div><strong>Company:</strong> {createdQuote.company}</div>
                 <div><strong>Trade:</strong> {createdQuote.trade}</div>
                 <div><strong>Scale / Tonnage:</strong> {createdQuote.storeys} · {createdQuote.tonnage}</div>
@@ -138,7 +128,7 @@ export default function QuoteFormClient() {
           ) : (
             <form className="auth-form" onSubmit={handleSubmit}>
               <h2 style={{ margin: '0 0 4px', fontSize: '23px' }}>Project Specification Form</h2>
-              <p style={{ margin: '0 0 10px', fontSize: '14px', color: '#5b6c75' }}>
+              <p className="portal-muted" style={{ margin: '0 0 10px', fontSize: '14px' }}>
                 Fields marked required are stored directly in the FORMA backend.
               </p>
 
@@ -272,7 +262,7 @@ export default function QuoteFormClient() {
               1. Your scope receives an instant <strong>FRM-2026</strong> tracking ID.<br />
               2. A lead estimator reviews steel tonnage, crane lifts, and fleet routing.<br />
               3. Track live status updates (Pending → In Review → Approved) right inside your{' '}
-              <Link href="/workspace" style={{ color: '#1a5e4b', fontWeight: 700 }}>
+              <Link href="/workspace" className="portal-accent-link">
                 FORMA Workspace
               </Link>.
             </p>

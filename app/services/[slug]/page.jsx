@@ -100,7 +100,7 @@ export default async function ServiceDetailPage({ params }) {
           <div className="portal-card" style={{ padding: '30px' }}>
             <span className="portal-card-num">EXECUTION SEQUENCE</span>
             <h2 style={{ fontSize: '25px', marginBottom: '8px' }}>From Drawings to Final Sign-Off</h2>
-            <ol style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '12px', color: '#2b3e47' }}>
+            <ol style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '12px', color: '#c8d7e1' }}>
               {service.workflow.map((step) => (
                 <li key={step} style={{ fontSize: '15px', lineHeight: 1.5 }}>
                   {step}

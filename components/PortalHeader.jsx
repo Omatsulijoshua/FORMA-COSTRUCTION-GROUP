@@ -44,9 +44,9 @@ export function PortalHeader({ initialUser = null }) {
   }
 
   const navItems = [
-    { href: '/', label: '3D Showcase' },
+    { href: '/', label: 'Showcase' },
     { href: '/services/steel', label: 'Services', match: '/services' },
-    { href: '/quote', label: 'Request Quote' },
+    { href: '/quote', label: 'Quote' },
     { href: '/get-started', label: 'Get Started' },
   ];
 
@@ -55,9 +55,8 @@ export function PortalHeader({ initialUser = null }) {
       <header className="portal-header">
         <Link href="/" className="portal-brand" aria-label="FORMA Home">
           <span>
-            FORMA<b>.</b>
+            F<b>O</b>RMA
           </span>
-          <span className="portal-brand-tag">PORTAL</span>
         </Link>
 
         <nav className="portal-nav" aria-label="Portal Navigation">
@@ -95,17 +94,17 @@ export function PortalHeader({ initialUser = null }) {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="portal-btn portal-btn-outline"
+                className="portal-btn portal-btn-outline portal-btn-sm"
               >
                 Sign Out
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className="portal-btn portal-btn-ghost">
+              <Link href="/login" className="portal-btn portal-btn-ghost portal-btn-sm">
                 Sign In
               </Link>
-              <Link href="/signup" className="portal-btn portal-btn-primary">
+              <Link href="/signup" className="portal-btn portal-btn-forma portal-btn-sm">
                 Create Account
               </Link>
             </>
@@ -165,7 +164,7 @@ export function PortalFooter() {
   return (
     <footer className="portal-footer">
       <div>
-        <strong>FORMA Construction Group</strong> · Structural Steel, Concrete &amp; Civil Works
+        <strong>F<b style={{ color: '#ff653a' }}>O</b>RMA Construction Group</strong> · Structural Steel, Concrete &amp; Civil Works
       </div>
       <div className="portal-footer-links">
         <Link href="/">3D Showcase</Link>
@@ -173,7 +172,7 @@ export function PortalFooter() {
         <Link href="/services/steel">Steel</Link>
         <Link href="/services/concrete">Concrete</Link>
         <Link href="/services/civil">Civil</Link>
-        <Link href="/quote">Request Quote</Link>
+        <Link href="/quote">Quote</Link>
         <Link href="/login">Sign In</Link>
         <Link href="/workspace">Workspace</Link>
       </div>
