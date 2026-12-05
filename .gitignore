@@ -1,6 +1,7 @@
 /node_modules/
 /.next/
 /.next-previous-*/
+/.netlify/
 /data/
 /semi-review-temp/
 /__pycache__/
